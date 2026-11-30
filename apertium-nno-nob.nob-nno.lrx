@@ -8669,6 +8669,11 @@
     <match lemma="tre"/>
   </rule>
 
+  <rule weight="3.5">
+    <match lemma="de øvrige" tags="det.*"><select lemma="dei andre"/></match>
+    <match lemma="part" tags="n.*"/>
+  </rule>
+
   <rule c="blant de øvrige største selskapene"><match lemma="de øvrige" tags="det.*"><select lemma="resten av dei"/></match></rule>
   <rule c="blant de øvrige selskapene" weight="2.0">
     <match lemma="de øvrige" tags="det.*"><select lemma="resten av"/></match>
@@ -12223,6 +12228,14 @@ preposisjonar gir ekstra utfordringar. -->
     <match lemma="mulighet" tags="n.*.*.ind.*"><select lemma="høve" tags="n.*"/></match>
     <match lemma="til"/>
   </rule>
+  <rule weight="2.0" c="muligheten for -> høvet for">
+    <match lemma="mulighet" tags="n.*.sg.def.*"><select lemma="høve"/></match>
+    <match lemma="for"/>
+  </rule>
+  <rule weight="2.0" c="mulighet for -> høve til">
+    <match lemma="mulighet" tags="n.*.sg.ind.*"><select lemma="høve"/></match>
+    <match lemma="for"><select lemma="til"/></match>
+  </rule>
 
   <rule><match lemma="masse" tags="adj.*"><select lemma="mykje"/></match></rule>
   <rule weight="2.0" c="masse (nye) prosjekter -> mange (nye) prosjekt">
@@ -13098,6 +13111,18 @@ preposisjonar gir ekstra utfordringar. -->
   <rule weight="2.0" c="åtskild frå">
     <match lemma="atskille" tags="vblex.*">  <select lemma="åtskilje"/> </match>
     <match tags="pr.*"/>
+  </rule>
+
+  <rule> <match lemma="inntreffe" tags="vblex.*"> <select lemma="hende"/> </match> </rule>
+  <rule weight="2.0" c="kan inntreffe">
+    <or>
+      <match lemma="kunne" tags="vblex.*"/>
+      <match lemma="måtte" tags="vblex.*"/>
+      <match lemma="ville" tags="vblex.*"/>
+      <match lemma="skulle" tags="vblex.*"/>
+    </or>
+    <repeat from="0" upto="3"><match/></repeat>
+    <match lemma="inntreffe" tags="vblex.*">  <select lemma="oppstå"/> </match>
   </rule>
 
 </rules>
